@@ -7,5 +7,16 @@ if fail = LoadPackage("AutoDoc", ">= 2016.01.21") then
     Error("AutoDoc 2016.01.21 or newer is required");
 fi;
 
-AutoDoc(rec( scaffold := rec( MainPage := false ),
-             gapdoc := rec( main := "main.xml" )));
+AutoDoc(rec(
+    scaffold := rec(
+        includes := [
+            "chap1.xml",
+            "chap2.xml",
+        ],
+        bib := "biblio.xml",
+        bibstyle := "plain",
+        entities := rec(
+            SpinSym := "<Package>SpinSym</Package>",
+        ),
+    ),
+));
